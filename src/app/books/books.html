@@ -1,0 +1,11 @@
+<div class="books-container">
+  <h1>My Books</h1>
+
+  <div class="book-list">
+    <div class="book-card" *ngFor="let book of books">
+      <h3>{{ book.title }}</h3>
+      <p class="author">by {{ book.author }}</p>
+      <p class="year">{{ book.year }}</p>
+    </div>
+  </div>
+</div>
