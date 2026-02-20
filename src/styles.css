@@ -1,1 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+	--bg: #f5f7fb;
+	--card: #ffffff;
+	--muted: #6c757d;
+	--primary: #0d6efd;
+	--text: #213547;
+	--radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, app-root { height: 100%; }
+
+body {
+	margin: 0;
+	padding: 24px;
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	color: var(--text);
+	background: linear-gradient(180deg, #f7fbff 0%, var(--bg) 100%);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	line-height: 1.5;
+}
+
+.app-shell {
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 18px;
+}
+
+.site-title {
+	font-weight: 700;
+	font-size: 1.4rem;
+	color: var(--text);
+}
+
+.site-sub { color: var(--muted); font-size: 0.9rem; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button { font-family: inherit; }
+
+/* utility */
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 18px;
+}

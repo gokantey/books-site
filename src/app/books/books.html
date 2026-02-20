@@ -1,11 +1,65 @@
 <div class="books-container">
-  <h1>My Books</h1>
+  <div class="controls card">
+    <div class="search-row">
+      <input placeholder="Search titles, authors, years..." [(ngModel)]="query" class="search" />
+
+      <label class="small">Sort:
+        <select [(ngModel)]="sort">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="title">Title</option>
+        </select>
+      </label>
+    </div>
+    <div class="help">Click a book to view details. Toggle favorites with the heart.</div>
+  </div>
+
+  <h1>My Bookshelf</h1>
 
   <div class="book-list">
-    <div class="book-card" *ngFor="let book of books">
-      <h3>{{ book.title }}</h3>
+    <div class="book-card" *ngFor="let book of filteredBooks">
+      <div class="cover-wrap" (click)="openDetails(book)" role="button" tabindex="0">
+        <img class="book-cover" [src]="book.coverUrl" alt="{{book.title}} cover" *ngIf="book.coverUrl" (error)="onCoverError($event)" />
+      </div>
+
+      <div class="meta-row">
+        <h3 class="title-with-icon">
+          <img class="book-icon" src="assets/book.svg" alt="" aria-hidden="true" />
+          {{ book.title }}
+        </h3>
+        <span class="year">{{ book.year }}</span>
+      </div>
+
       <p class="author">by {{ book.author }}</p>
-      <p class="year">{{ book.year }}</p>
+
+      <div class="card-actions">
+        <button class="fav" (click)="$event.stopPropagation(); toggleFavorite(book)" [aria-pressed]="isFavorite(book)">
+          <span [class.faved]="isFavorite(book)">♥</span> Favorite
+        </button>
+        <button class="details" (click)="$event.stopPropagation(); openDetails(book)">Details</button>
+      </div>
     </div>
   </div>
+
+  <!-- Modal details -->
+  <div class="modal" *ngIf="selectedBook">
+    <div class="modal-backdrop" (click)="closeDetails()"></div>
+    <div class="modal-card card">
+      <button class="close" (click)="closeDetails()">✕</button>
+      <div class="modal-body">
+        <img class="modal-cover" [src]="selectedBook.coverUrl" alt="{{selectedBook.title}} cover" (error)="onCoverError($event)" />
+        <div class="modal-meta">
+          <h2>{{ selectedBook.title }}</h2>
+          <p class="author">by {{ selectedBook.author }}</p>
+          <p class="year">Published: {{ selectedBook.year }}</p>
+          <p class="descr">A brief description would go here to make the book more inviting.</p>
+          <div class="modal-actions">
+            <button (click)="toggleFavorite(selectedBook)"><span [class.faved]="isFavorite(selectedBook)">♥</span> Toggle Favorite</button>
+            <button (click)="closeDetails()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
